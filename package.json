@@ -1,13 +1,13 @@
 {
-  "name": "@YOURUSERNAME/expo-kit",
+  "name": "@bug_hunter/expo-kit",
   "version": "1.0.0",
   "description": "CLI to scaffold a React Native + Expo project from your base template",
-  "main": "index.js",
   "bin": {
-    "create-rn-app": "./bin/index.js"
+    "expo-kit": "./bin/index.js"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node src/index.js",
+    "test": "echo \"No tests yet\" && exit 0"
   },
   "author": "bug_hunter",
   "keywords": [
@@ -21,7 +21,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/YOURUSERNAME/create-rn-app.git"
+    "url": "https://github.com/zartabkhalil/expo-kit.git"
   },
   "type": "commonjs",
   "dependencies": {
