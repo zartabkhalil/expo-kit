@@ -2,8 +2,18 @@ const ora = require("ora");
 const chalk = require("chalk");
 const execa = require("execa");
 const logger = require("../utils/logger");
+const fs = require("fs-extra");
+const path = require("path");
 
 async function installDependencies(answers, targetPath) {
+  // Strip any lockfiles/node_modules that came from the cloned template,
+  // so the project always resolves dependencies fresh instead of trusting
+  // a potentially stale/corrupted resolved tree from the template repo.
+
+  await fs.remove(path.join(targetPath, "package-lock.json"));
+  await fs.remove(path.join(targetPath, "yarn.lock"));
+  await fs.remove(path.join(targetPath, "pnpm-lock.yaml"));
+  await fs.remove(path.join(targetPath, "node_modules"));
   const spinner = ora("Installing dependencies...").start();
 
   try {
