@@ -1,6 +1,6 @@
 {
   "name": "@bug_hunter/expo-kit",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "CLI to scaffold a React Native + Expo project from your base template",
   "bin": {
     "expo-kit": "./bin/index.js"
